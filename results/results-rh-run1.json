@@ -1,0 +1,26 @@
+{
+ "version": "v4b-runninghub-run1",
+ "source": {"machine": "RunningHub Standard 24 GB", "run_time": "19:56", "start_utc": "2026-12-02T17:20:07Z", "end_utc": "2026-12-02T17:40:04Z", "credits": 203.32, "note": "run facts given by the brief, not measured here"},
+ "N": 6,
+ "of": 9,
+ "low": false,
+ "reference": {"file": "out-rh-run1/ref_00001_xnsdn_1796232124.png", "yunet_score": 0.883, "box_frac": 0.1346, "G1_bar_0.75_and_4pct_met": true, "own_reference": true},
+ "shots": {
+  "scene1": {"mean": 0.5918, "min": 0.5918, "pass": true},
+  "scene2": {"mean": 0.5650, "min": 0.5650, "pass": true},
+  "scene3": {"mean": 0.3422, "min": 0.3422, "pass": false, "reason": "score below line 0.45"},
+  "scene4": {"mean": 0.5840, "min": 0.5840, "pass": true},
+  "scene5": {"mean": 0.7400, "min": 0.7400, "pass": true},
+  "scene6": {"mean": 0.5361, "min": 0.5361, "pass": true},
+  "clip1": {"mean": 0.2128, "min": 0.0724, "detected": "30/30", "pass": false, "reason": "mean below 0.45; scored box off her face (false box on wall) in 23 of 30 frames, diagnosis only"},
+  "clip2": {"mean": 0.6249, "min": 0.5212, "detected": "30/30", "pass": true},
+  "clip3": {"mean": 0.4424, "min": 0.2248, "detected": "30/30", "pass": false, "reason": "mean below 0.45 and lowest below 0.37; box on her face in all frames (genuine profile drop)"}
+ },
+ "cross_machine_diagnostic_not_a_rule_quantity": {
+  "ref_aura_sim_rh_vs_4090_kept": 0.9986,
+  "ref_pixel": {"identical": false, "mean_abs_diff": 0.698, "psnr_db": 38.12},
+  "outputs_pixel_identical": "0 of 9 pairs (and ref not identical)",
+  "scene_aura_sim_rh_vs_4090": {"scene1": 0.973, "scene2": 0.783, "scene3": 0.939, "scene4": 0.988, "scene5": 0.835, "scene6": 0.958}
+ },
+ "files": {"face_json": "face-rh-run1.json", "diag_json": "diag-rh-run1.json", "sheet": "review/rh_run1_sheet.jpg", "md": "RESULTS-RH-run1.md"}
+}

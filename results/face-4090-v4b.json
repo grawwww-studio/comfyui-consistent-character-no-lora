@@ -1,0 +1,110 @@
+{
+ "rule": {
+  "scorer": "AuraFace glintr100 + YuNet",
+  "line_mean": 0.45,
+  "floor": 0.37,
+  "n_frames": 30,
+  "min_detected": 15,
+  "low_cutoff": 5,
+  "scorer_sha256": "23322398e2f6cc0dfae63394407646b6a2edab5c7d7b5b32fac1643c2da818bf"
+ },
+ "ref": "out-4090-v4b/kept_ref.png",
+ "shots": {
+  "scene1": {
+   "kind": "image",
+   "path": "out-4090-v4b/save_s1_scene1_00001_.png",
+   "pass_": true,
+   "reason": "ok",
+   "mean": 0.5877110958099365,
+   "min": 0.5877110958099365,
+   "detected": 1,
+   "of": 1
+  },
+  "scene2": {
+   "kind": "image",
+   "path": "out-4090-v4b/save_s2_scene2_00001_.png",
+   "pass_": true,
+   "reason": "ok",
+   "mean": 0.654566764831543,
+   "min": 0.654566764831543,
+   "detected": 1,
+   "of": 1
+  },
+  "scene3": {
+   "kind": "image",
+   "path": "out-4090-v4b/save_s3_scene3_00001_.png",
+   "pass_": false,
+   "reason": "score 0.342 below line 0.45",
+   "mean": 0.3418772220611572,
+   "min": 0.3418772220611572,
+   "detected": 1,
+   "of": 1
+  },
+  "scene4": {
+   "kind": "image",
+   "path": "out-4090-v4b/save_s4_scene4_00001_.png",
+   "pass_": true,
+   "reason": "ok",
+   "mean": 0.5788090229034424,
+   "min": 0.5788090229034424,
+   "detected": 1,
+   "of": 1
+  },
+  "scene5": {
+   "kind": "image",
+   "path": "out-4090-v4b/save_s5_scene5_00001_.png",
+   "pass_": true,
+   "reason": "ok",
+   "mean": 0.774103045463562,
+   "min": 0.774103045463562,
+   "detected": 1,
+   "of": 1
+  },
+  "scene6": {
+   "kind": "image",
+   "path": "out-4090-v4b/save_s6_scene6_00001_.png",
+   "pass_": true,
+   "reason": "ok",
+   "mean": 0.505469799041748,
+   "min": 0.505469799041748,
+   "detected": 1,
+   "of": 1
+  },
+  "clip1": {
+   "kind": "clip",
+   "path": "out-4090-v4b/save_v1_clip1_00001_.mp4",
+   "frames_total": 81,
+   "pass_": true,
+   "reason": "ok",
+   "mean": 0.6251288453737894,
+   "min": 0.49656957387924194,
+   "detected": 30,
+   "of": 30
+  },
+  "clip2": {
+   "kind": "clip",
+   "path": "out-4090-v4b/save_v2_clip2_00001_.mp4",
+   "frames_total": 81,
+   "pass_": false,
+   "reason": "lowest 0.016 < 0.37",
+   "mean": 0.5788432479525606,
+   "min": 0.016465725377202034,
+   "detected": 30,
+   "of": 30
+  },
+  "clip3": {
+   "kind": "clip",
+   "path": "out-4090-v4b/save_v3_clip3_00001_.mp4",
+   "frames_total": 81,
+   "pass_": false,
+   "reason": "lowest 0.366 < 0.37",
+   "mean": 0.5647217154502868,
+   "min": 0.3657163381576538,
+   "detected": 30,
+   "of": 30
+  }
+ },
+ "n_pass": 6,
+ "n_shots": 9,
+ "low_result": false
+}

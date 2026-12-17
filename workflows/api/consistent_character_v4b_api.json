@@ -1,0 +1,1252 @@
+{
+ "q_clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "q_vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  }
+ },
+ "q_pos": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "prompt": "Camera: 85mm lens at eye level, front-on, centred head-and-shoulders portrait, her face about 40 percent of the frame height, both ears and the whole hairline visible. Tone: a young explorer looking straight into the lens with a soft, friendly closed-mouth smile, relaxed and curious, wearing her deep teal wool coat buttoned to the collar, the mustard-yellow scarf below her chin and the satchel strap across her chest. Lighting: soft large studio key light from front-left, a gentle fill from the right, a thin warm rim light on her hair and shoulders, even light on the whole face. Background: a plain seamless studio backdrop in soft warm grey, evenly lit, nothing on it. Texture: stylized 3D animated feature film character still, soft rounded shapes, subsurface-scattered skin with a warm glow at the ears, expressive large eyes with clear round catchlights, sculpted hair with fine strands at the edges, hand-crafted wool weave and knit texture. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth."
+  }
+ },
+ "q_neg": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "prompt": "child, childlike, kid, little girl, teenager, chibi, baby face, oversized head, a second person, two people, twins, a duplicated face, a mirrored face, a reflection of her, a crowd, scar, scars, stitches, wound, blood, bandage, mark on the face, spot on the nose, mole, birthmark, blemish, freckles, tattoo, face paint, realistic photo, photorealistic, live action, visible pores, uncanny, creepy, horror, dead eyes, plastic toy, vinyl figure, doll, clay, low-poly, video game render, anime, 2D cartoon, cel shading, flat lighting, dull desaturated colours, hood over her head, hat, goggles, glasses, crown, pointed ears, extra fingers, text, watermark"
+  }
+ },
+ "q_lat": {
+  "class_type": "EmptySD3LatentImage",
+  "inputs": {
+   "width": 1328,
+   "height": 1328,
+   "batch_size": 1
+  }
+ },
+ "q_ks": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "e_cfgn",
+    0
+   ],
+   "positive": [
+    "q_pos",
+    0
+   ],
+   "negative": [
+    "q_neg",
+    0
+   ],
+   "latent_image": [
+    "q_lat",
+    0
+   ],
+   "seed": 1001,
+   "steps": 40,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "q_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "q_ks",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ]
+  }
+ },
+ "save_ref": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "q_dec",
+    0
+   ],
+   "filename_prefix": "cc4b/ref"
+  }
+ },
+ "e_unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "e_ms": {
+  "class_type": "ModelSamplingAuraFlow",
+  "inputs": {
+   "model": [
+    "e_unet",
+    0
+   ],
+   "shift": 3.1
+  }
+ },
+ "e_cfgn": {
+  "class_type": "CFGNorm",
+  "inputs": {
+   "model": [
+    "e_ms",
+    0
+   ],
+   "strength": 1.0
+  }
+ },
+ "e_scale": {
+  "class_type": "FluxKontextImageScale",
+  "inputs": {
+   "image": [
+    "q_dec",
+    0
+   ]
+  }
+ },
+ "e_lat": {
+  "class_type": "EmptySD3LatentImage",
+  "inputs": {
+   "width": 1280,
+   "height": 720,
+   "batch_size": 1
+  }
+ },
+ "e1_pos": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "Camera: 50mm lens slightly below eye level. Frame lock: Exactly one person is in the frame: her, once. Medium shot from the waist up, three-quarter view of her left side, she faces the left of the picture, her face fully visible, head about one fifth of the frame height, on the left third, open valley on the right. Tone: She stands on a narrow stone path cut into a mountainside, a rolled map in one hand, gazing out over a sea of mist in the valley below. Lighting: Dawn sun just under the peaks behind her, a bright peach-gold rim on her hair and shoulders, soft lavender skylight filling her face, god rays slanting through the mist. Texture: Dew on the stones, wisps of mist, a palette of lavender, peach and pale gold. Stylized 3D animated feature film still, soft rounded shapes, subsurface-scattered skin, expressive large eyes, hand-crafted textures, rich cinematic lighting, shallow depth of field, atmospheric depth. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth. Image 1 is a character reference of her on a plain studio backdrop; copy her face, hair, feather and costume from it, and build a completely new place, light and camera as described, with the whole background replaced by the new place."
+  }
+ },
+ "e1_neg": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "child, childlike, kid, little girl, teenager, chibi, baby face, oversized head, a second person, two people, twins, a duplicated face, a mirrored face, a reflection of her, a crowd, scar, scars, stitches, wound, blood, bandage, mark on the face, spot on the nose, mole, birthmark, blemish, freckles, tattoo, face paint, realistic photo, photorealistic, live action, visible pores, uncanny, creepy, horror, dead eyes, plastic toy, vinyl figure, doll, clay, low-poly, video game render, anime, 2D cartoon, cel shading, flat lighting, dull desaturated colours, hood over her head, hat, goggles, glasses, crown, pointed ears, extra fingers, text, watermark"
+  }
+ },
+ "e1_posm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e1_pos",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e1_negm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e1_neg",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e1_ks": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "e_cfgn",
+    0
+   ],
+   "positive": [
+    "e1_posm",
+    0
+   ],
+   "negative": [
+    "e1_negm",
+    0
+   ],
+   "latent_image": [
+    "e_lat",
+    0
+   ],
+   "seed": 2001,
+   "steps": 40,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "e1_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "e1_ks",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ]
+  }
+ },
+ "save_s1": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "e1_dec",
+    0
+   ],
+   "filename_prefix": "cc4b/scene1"
+  }
+ },
+ "e2_pos": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "Camera: 40mm lens at eye level across a wooden table. Frame lock: Exactly one person is in the frame: her, once. Medium close-up from the chest up, near front-on, head about one third of the frame height, on the right third. Tone: She sits alone at a corner table with a mug of cocoa, an open sketchbook of maps in front of her, looking down at it with a small private smile. Lighting: A small brass lantern on the table at the left edge of the frame, below her chin line, as a warm amber key from low left; a cool blue moonlit window far behind her as a rim on her hair; the room behind falls into warm shadow with small out-of-focus lantern dots. Texture: Polished old wood, steam curling from the mug, a palette of amber, honey and deep brown with one cool blue accent. Stylized 3D animated feature film still, soft rounded shapes, subsurface-scattered skin, expressive large eyes, hand-crafted textures, rich cinematic lighting, shallow depth of field, atmospheric depth. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth. Image 1 is a character reference of her on a plain studio backdrop; copy her face, hair, feather and costume from it, and build a completely new place, light and camera as described, with the whole background replaced by the new place."
+  }
+ },
+ "e2_neg": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "child, childlike, kid, little girl, teenager, chibi, baby face, oversized head, a second person, two people, twins, a duplicated face, a mirrored face, a reflection of her, a crowd, scar, scars, stitches, wound, blood, bandage, mark on the face, spot on the nose, mole, birthmark, blemish, freckles, tattoo, face paint, realistic photo, photorealistic, live action, visible pores, uncanny, creepy, horror, dead eyes, plastic toy, vinyl figure, doll, clay, low-poly, video game render, anime, 2D cartoon, cel shading, flat lighting, dull desaturated colours, hood over her head, hat, goggles, glasses, crown, pointed ears, extra fingers, text, watermark"
+  }
+ },
+ "e2_posm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e2_pos",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e2_negm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e2_neg",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e2_ks": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "e_cfgn",
+    0
+   ],
+   "positive": [
+    "e2_posm",
+    0
+   ],
+   "negative": [
+    "e2_negm",
+    0
+   ],
+   "latent_image": [
+    "e_lat",
+    0
+   ],
+   "seed": 2002,
+   "steps": 40,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "e2_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "e2_ks",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ]
+  }
+ },
+ "save_s2": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "e2_dec",
+    0
+   ],
+   "filename_prefix": "cc4b/scene2"
+  }
+ },
+ "e3_pos": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "Camera: 75mm lens at eye level. Frame lock: Exactly one person is in the frame: her, once. Medium shot from the chest up in clean side profile, she faces the left of the picture, her eye, nose, lips and chin outline crisp, head about one fifth of the frame height, on the right third with open space in front of her. Tone: She stands under giant mossy trees in a steady rain, coat collar up, holding a big broad leaf over her head like an umbrella, listening. Lighting: A shaft of pale silver light breaking through the canopy behind her, a bright rim along her profile, soft green bounce light on her cheek, rain streaks catching the light. Texture: Rain drops beading on the wool, glistening moss, ferns, a palette of emerald, deep teal-green and silver. Stylized 3D animated feature film still, soft rounded shapes, subsurface-scattered skin, expressive large eyes, hand-crafted textures, rich cinematic lighting, shallow depth of field, atmospheric depth. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth. Image 1 is a character reference of her on a plain studio backdrop; copy her face, hair, feather and costume from it, and build a completely new place, light and camera as described, with the whole background replaced by the new place."
+  }
+ },
+ "e3_neg": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "child, childlike, kid, little girl, teenager, chibi, baby face, oversized head, a second person, two people, twins, a duplicated face, a mirrored face, a reflection of her, a crowd, scar, scars, stitches, wound, blood, bandage, mark on the face, spot on the nose, mole, birthmark, blemish, freckles, tattoo, face paint, realistic photo, photorealistic, live action, visible pores, uncanny, creepy, horror, dead eyes, plastic toy, vinyl figure, doll, clay, low-poly, video game render, anime, 2D cartoon, cel shading, flat lighting, dull desaturated colours, hood over her head, hat, goggles, glasses, crown, pointed ears, extra fingers, text, watermark"
+  }
+ },
+ "e3_posm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e3_pos",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e3_negm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e3_neg",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e3_ks": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "e_cfgn",
+    0
+   ],
+   "positive": [
+    "e3_posm",
+    0
+   ],
+   "negative": [
+    "e3_negm",
+    0
+   ],
+   "latent_image": [
+    "e_lat",
+    0
+   ],
+   "seed": 2003,
+   "steps": 40,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "e3_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "e3_ks",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ]
+  }
+ },
+ "save_s3": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "e3_dec",
+    0
+   ],
+   "filename_prefix": "cc4b/scene3"
+  }
+ },
+ "e4_pos": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "Camera: 100mm lens at eye level, slightly off-axis to her left. Frame lock: Exactly one person is in the frame: her, once. Tight close-up, her face filling about half of the frame height, centred, the scarf at the bottom of the frame. Tone: She sits on the edge of a high sea cliff looking into the distance just past the camera, wind lifting her hair and the feather, lips slightly parted. Lighting: A low sunset sun from the left of the picture, warm orange-gold key across her face with glowing subsurface at the ear and nose edge, the other cheek in soft rose shadow, a bright sky glowing behind her out of focus. Texture: Sea haze, floating dust motes in the sun, a palette of orange, gold and rose with her teal coat as the cool accent. Stylized 3D animated feature film still, soft rounded shapes, subsurface-scattered skin, expressive large eyes, hand-crafted textures, rich cinematic lighting, shallow depth of field, atmospheric depth. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth. Image 1 is a character reference of her on a plain studio backdrop; copy her face, hair, feather and costume from it, and build a completely new place, light and camera as described, with the whole background replaced by the new place."
+  }
+ },
+ "e4_neg": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "child, childlike, kid, little girl, teenager, chibi, baby face, oversized head, a second person, two people, twins, a duplicated face, a mirrored face, a reflection of her, a crowd, scar, scars, stitches, wound, blood, bandage, mark on the face, spot on the nose, mole, birthmark, blemish, freckles, tattoo, face paint, realistic photo, photorealistic, live action, visible pores, uncanny, creepy, horror, dead eyes, plastic toy, vinyl figure, doll, clay, low-poly, video game render, anime, 2D cartoon, cel shading, flat lighting, dull desaturated colours, hood over her head, hat, goggles, glasses, crown, pointed ears, extra fingers, text, watermark"
+  }
+ },
+ "e4_posm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e4_pos",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e4_negm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e4_neg",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e4_ks": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "e_cfgn",
+    0
+   ],
+   "positive": [
+    "e4_posm",
+    0
+   ],
+   "negative": [
+    "e4_negm",
+    0
+   ],
+   "latent_image": [
+    "e_lat",
+    0
+   ],
+   "seed": 2004,
+   "steps": 40,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "e4_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "e4_ks",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ]
+  }
+ },
+ "save_s4": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "e4_dec",
+    0
+   ],
+   "filename_prefix": "cc4b/scene4"
+  }
+ },
+ "e5_pos": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "Camera: 32mm lens at chest height. Frame lock: Exactly one person is in the frame: her, once. Medium-wide from the knees up, front-on, her face clearly lit, head about one seventh of the frame height, just left of centre. Tone: She stands among towering moonlit stone ruins overgrown with vines, between two broken columns, holding a small brass lantern low at her hip in her right hand, looking up at the columns. Lighting: Cool silver-blue moonlight from high front-left as the key on her face, the moon itself out of frame; the small lantern gives a warm amber pool on her coat and the ground at hip height, well below her face; deep indigo sky full of stars, faint mist between the columns. Texture: Weathered carved stone, vines, glowing fireflies, a palette of indigo, silver-blue and one warm amber pool. Stylized 3D animated feature film still, soft rounded shapes, subsurface-scattered skin, expressive large eyes, hand-crafted textures, rich cinematic lighting, shallow depth of field, atmospheric depth. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth. Image 1 is a character reference of her on a plain studio backdrop; copy her face, hair, feather and costume from it, and build a completely new place, light and camera as described, with the whole background replaced by the new place."
+  }
+ },
+ "e5_neg": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "child, childlike, kid, little girl, teenager, chibi, baby face, oversized head, a second person, two people, twins, a duplicated face, a mirrored face, a reflection of her, a crowd, scar, scars, stitches, wound, blood, bandage, mark on the face, spot on the nose, mole, birthmark, blemish, freckles, tattoo, face paint, realistic photo, photorealistic, live action, visible pores, uncanny, creepy, horror, dead eyes, plastic toy, vinyl figure, doll, clay, low-poly, video game render, anime, 2D cartoon, cel shading, flat lighting, dull desaturated colours, hood over her head, hat, goggles, glasses, crown, pointed ears, extra fingers, text, watermark"
+  }
+ },
+ "e5_posm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e5_pos",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e5_negm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e5_neg",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e5_ks": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "e_cfgn",
+    0
+   ],
+   "positive": [
+    "e5_posm",
+    0
+   ],
+   "negative": [
+    "e5_negm",
+    0
+   ],
+   "latent_image": [
+    "e_lat",
+    0
+   ],
+   "seed": 2005,
+   "steps": 40,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "e5_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "e5_ks",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ]
+  }
+ },
+ "save_s5": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "e5_dec",
+    0
+   ],
+   "filename_prefix": "cc4b/scene5"
+  }
+ },
+ "e6_pos": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "Camera: 24mm lens at eye level, far back, locked wide. Frame lock: Exactly one person is in the frame: her, once. Wide establishing shot, she is small in a huge landscape: her whole figure from boots to hair only about one third of the frame height, on the lower right third, front-on to the camera in a slight three-quarter, her face lit and visible; snow fills the bottom fifth of the frame, jagged peaks and sky fill the top half, and a stone fortress with tall towers stands on a ridge at the left. Tone: She stands on a snow-covered mountain pass with her satchel, looking toward the fortress, the scarf ends blowing in the wind. Lighting: A low late-afternoon sun from the left raking across the snow, warm gold on her face and on the fortress towers, long cool blue shadows, light snow drifting through sunbeams. Texture: Crisp sparkling snow, wind-blown powder, a palette of white, ice blue and warm gold. Stylized 3D animated feature film still, soft rounded shapes, subsurface-scattered skin, expressive large eyes, hand-crafted textures, rich cinematic lighting, shallow depth of field, atmospheric depth. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth. Image 1 is a character reference of her on a plain studio backdrop; copy her face, hair, feather and costume from it, and build a completely new place, light and camera as described, with the whole background replaced by the new place."
+  }
+ },
+ "e6_neg": {
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "inputs": {
+   "clip": [
+    "q_clip",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ],
+   "image1": [
+    "e_scale",
+    0
+   ],
+   "prompt": "child, childlike, kid, little girl, teenager, chibi, baby face, oversized head, a second person, two people, twins, a duplicated face, a mirrored face, a reflection of her, a crowd, scar, scars, stitches, wound, blood, bandage, mark on the face, spot on the nose, mole, birthmark, blemish, freckles, tattoo, face paint, realistic photo, photorealistic, live action, visible pores, uncanny, creepy, horror, dead eyes, plastic toy, vinyl figure, doll, clay, low-poly, video game render, anime, 2D cartoon, cel shading, flat lighting, dull desaturated colours, hood over her head, hat, goggles, glasses, crown, pointed ears, extra fingers, text, watermark"
+  }
+ },
+ "e6_posm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e6_pos",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e6_negm": {
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "inputs": {
+   "conditioning": [
+    "e6_neg",
+    0
+   ],
+   "reference_latents_method": "index_timestep_zero"
+  }
+ },
+ "e6_ks": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "e_cfgn",
+    0
+   ],
+   "positive": [
+    "e6_posm",
+    0
+   ],
+   "negative": [
+    "e6_negm",
+    0
+   ],
+   "latent_image": [
+    "e_lat",
+    0
+   ],
+   "seed": 2006,
+   "steps": 40,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "e6_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "e6_ks",
+    0
+   ],
+   "vae": [
+    "q_vae",
+    0
+   ]
+  }
+ },
+ "save_s6": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "e6_dec",
+    0
+   ],
+   "filename_prefix": "cc4b/scene6"
+  }
+ },
+ "w_clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan",
+   "device": "default"
+  }
+ },
+ "w_vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  }
+ },
+ "w_hi": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "w_lo": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "w_hi_l": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "w_hi",
+    0
+   ],
+   "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "w_lo_l": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "w_lo",
+    0
+   ],
+   "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "w_hi_s": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "w_hi_l",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "w_lo_s": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "w_lo_l",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "w_neg": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "w_clip",
+    0
+   ],
+   "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+  }
+ },
+ "v1_pos": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "w_clip",
+    0
+   ],
+   "text": "Camera: slow, gentle push in across the table at eye level. Tone: she looks up from her map sketchbook toward the camera and a wide, warm smile slowly breaks across her face, her eyes crinkling, and she holds the smile; the smile happens once and does not repeat. Lighting: warm lantern light steady on her face; the light does not change. Texture: steam curling from the mug, she is the only person in the frame, stylized 3D animated feature film motion, smooth and expressive. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth."
+  }
+ },
+ "v1_i2v": {
+  "class_type": "WanImageToVideo",
+  "inputs": {
+   "positive": [
+    "v1_pos",
+    0
+   ],
+   "negative": [
+    "w_neg",
+    0
+   ],
+   "vae": [
+    "w_vae",
+    0
+   ],
+   "width": 1280,
+   "height": 720,
+   "length": 81,
+   "batch_size": 1,
+   "start_image": [
+    "e2_dec",
+    0
+   ]
+  }
+ },
+ "v1_hi": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "w_hi_s",
+    0
+   ],
+   "add_noise": "enable",
+   "noise_seed": 3001,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "v1_i2v",
+    0
+   ],
+   "negative": [
+    "v1_i2v",
+    1
+   ],
+   "latent_image": [
+    "v1_i2v",
+    2
+   ],
+   "start_at_step": 0,
+   "end_at_step": 2,
+   "return_with_leftover_noise": "enable"
+  }
+ },
+ "v1_lo": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "w_lo_s",
+    0
+   ],
+   "add_noise": "disable",
+   "noise_seed": 0,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "v1_i2v",
+    0
+   ],
+   "negative": [
+    "v1_i2v",
+    1
+   ],
+   "latent_image": [
+    "v1_hi",
+    0
+   ],
+   "start_at_step": 2,
+   "end_at_step": 4,
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "v1_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "v1_lo",
+    0
+   ],
+   "vae": [
+    "w_vae",
+    0
+   ]
+  }
+ },
+ "v1_vid": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "v1_dec",
+    0
+   ],
+   "fps": 16.0
+  }
+ },
+ "save_v1": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "v1_vid",
+    0
+   ],
+   "filename_prefix": "cc4b/clip1",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "v2_pos": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "w_clip",
+    0
+   ],
+   "text": "Camera: very slow drift to the right, close-up held. Tone: something enormous appears in the distance past the camera; her eyes widen in wonder, her eyebrows lift, her lips part in a soft gasp, then she holds the amazed look; this happens once and does not repeat. Lighting: low golden sun steady on her face; the light does not change. Texture: wind moving her hair, the feather and the scarf, dust motes drifting, her face clear and fully visible, stylized 3D animated feature film motion. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth."
+  }
+ },
+ "v2_i2v": {
+  "class_type": "WanImageToVideo",
+  "inputs": {
+   "positive": [
+    "v2_pos",
+    0
+   ],
+   "negative": [
+    "w_neg",
+    0
+   ],
+   "vae": [
+    "w_vae",
+    0
+   ],
+   "width": 1280,
+   "height": 720,
+   "length": 81,
+   "batch_size": 1,
+   "start_image": [
+    "e4_dec",
+    0
+   ]
+  }
+ },
+ "v2_hi": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "w_hi_s",
+    0
+   ],
+   "add_noise": "enable",
+   "noise_seed": 3002,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "v2_i2v",
+    0
+   ],
+   "negative": [
+    "v2_i2v",
+    1
+   ],
+   "latent_image": [
+    "v2_i2v",
+    2
+   ],
+   "start_at_step": 0,
+   "end_at_step": 2,
+   "return_with_leftover_noise": "enable"
+  }
+ },
+ "v2_lo": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "w_lo_s",
+    0
+   ],
+   "add_noise": "disable",
+   "noise_seed": 0,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "v2_i2v",
+    0
+   ],
+   "negative": [
+    "v2_i2v",
+    1
+   ],
+   "latent_image": [
+    "v2_hi",
+    0
+   ],
+   "start_at_step": 2,
+   "end_at_step": 4,
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "v2_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "v2_lo",
+    0
+   ],
+   "vae": [
+    "w_vae",
+    0
+   ]
+  }
+ },
+ "v2_vid": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "v2_dec",
+    0
+   ],
+   "fps": 16.0
+  }
+ },
+ "save_v2": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "v2_vid",
+    0
+   ],
+   "filename_prefix": "cc4b/clip2",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "v3_pos": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "w_clip",
+    0
+   ],
+   "text": "Camera: slow push in at eye level. Tone: she is looking out over the misty valley in three-quarter view, then turns her head smoothly toward the camera until she faces it front-on and gives a small confident smile; the turn happens once and does not repeat. Lighting: peach-gold dawn rim on her hair, soft lavender light on her face; the light does not change. Texture: mist drifting in the valley, hair swinging with the turn and settling, she is the only person in the frame, stylized 3D animated feature film motion. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth."
+  }
+ },
+ "v3_i2v": {
+  "class_type": "WanImageToVideo",
+  "inputs": {
+   "positive": [
+    "v3_pos",
+    0
+   ],
+   "negative": [
+    "w_neg",
+    0
+   ],
+   "vae": [
+    "w_vae",
+    0
+   ],
+   "width": 1280,
+   "height": 720,
+   "length": 81,
+   "batch_size": 1,
+   "start_image": [
+    "e1_dec",
+    0
+   ]
+  }
+ },
+ "v3_hi": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "w_hi_s",
+    0
+   ],
+   "add_noise": "enable",
+   "noise_seed": 3003,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "v3_i2v",
+    0
+   ],
+   "negative": [
+    "v3_i2v",
+    1
+   ],
+   "latent_image": [
+    "v3_i2v",
+    2
+   ],
+   "start_at_step": 0,
+   "end_at_step": 2,
+   "return_with_leftover_noise": "enable"
+  }
+ },
+ "v3_lo": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "w_lo_s",
+    0
+   ],
+   "add_noise": "disable",
+   "noise_seed": 0,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "v3_i2v",
+    0
+   ],
+   "negative": [
+    "v3_i2v",
+    1
+   ],
+   "latent_image": [
+    "v3_hi",
+    0
+   ],
+   "start_at_step": 2,
+   "end_at_step": 4,
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "v3_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "v3_lo",
+    0
+   ],
+   "vae": [
+    "w_vae",
+    0
+   ]
+  }
+ },
+ "v3_vid": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "v3_dec",
+    0
+   ],
+   "fps": 16.0
+  }
+ },
+ "save_v3": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "v3_vid",
+    0
+   ],
+   "filename_prefix": "cc4b/clip3",
+   "format": "auto",
+   "codec": "auto"
+  }
+ }
+}

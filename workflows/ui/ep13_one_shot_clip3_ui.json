@@ -1,0 +1,1723 @@
+{
+ "id": "b3c1c3a0-4b7e-4c52-9b0a-ep13v4b0001",
+ "revision": 0,
+ "last_node_id": 86,
+ "last_link_id": 161,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CLIPLoader",
+   "pos": [
+    0,
+    80
+   ],
+   "size": [
+    380,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      15,
+      18
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Qwen text encoder (CLIP)",
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "qwen_image",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "VAELoader",
+   "pos": [
+    0,
+    260
+   ],
+   "size": [
+    380,
+    90
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      16,
+      19,
+      28
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Qwen VAE",
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "UNETLoader",
+   "pos": [
+    2000,
+    80
+   ],
+   "size": [
+    380,
+    100
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Qwen-Image-Edit 2511 (UNET)",
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "qwen_image_edit_2511_fp8mixed.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    2000,
+    230
+   ],
+   "size": [
+    380,
+    80
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Model sampling AuraFlow",
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    3.1
+   ]
+  },
+  {
+   "id": 11,
+   "type": "CFGNorm",
+   "pos": [
+    2000,
+    360
+   ],
+   "size": [
+    380,
+    80
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "patched_model",
+     "type": "MODEL",
+     "links": [
+      23
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "CFG norm",
+   "properties": {
+    "Node name for S&R": "CFGNorm"
+   },
+   "widgets_values": [
+    1.0
+   ]
+  },
+  {
+   "id": 12,
+   "type": "FluxKontextImageScale",
+   "pos": [
+    2000,
+    490
+   ],
+   "size": [
+    380,
+    60
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 161
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      17,
+      20
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Scale reference for editing",
+   "properties": {
+    "Node name for S&R": "FluxKontextImageScale"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 13,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    2000,
+    600
+   ],
+   "size": [
+    380,
+    130
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      26
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Scene · empty latent 1280x720",
+   "properties": {
+    "Node name for S&R": "EmptySD3LatentImage"
+   },
+   "widgets_values": [
+    1280,
+    720,
+    1
+   ]
+  },
+  {
+   "id": 14,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    2450,
+    80
+   ],
+   "size": [
+    470,
+    340
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 15
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 16
+    },
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 17
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "image3",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      21
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Scene 1 · positive prompt",
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImageEditPlus"
+   },
+   "widgets_values": [
+    "Camera: 50mm lens slightly below eye level. Frame lock: Exactly one person is in the frame: her, once. Medium shot from the waist up, three-quarter view of her left side, she faces the left of the picture, her face fully visible, head about one fifth of the frame height, on the left third, open valley on the right. Tone: She stands on a narrow stone path cut into a mountainside, a rolled map in one hand, gazing out over a sea of mist in the valley below. Lighting: Dawn sun just under the peaks behind her, a bright peach-gold rim on her hair and shoulders, soft lavender skylight filling her face, god rays slanting through the mist. Texture: Dew on the stones, wisps of mist, a palette of lavender, peach and pale gold. Stylized 3D animated feature film still, soft rounded shapes, subsurface-scattered skin, expressive large eyes, hand-crafted textures, rich cinematic lighting, shallow depth of field, atmospheric depth. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth. Image 1 is a character reference of her on a plain studio backdrop; copy her face, hair, feather and costume from it, and build a completely new place, light and camera as described, with the whole background replaced by the new place."
+   ]
+  },
+  {
+   "id": 15,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    2450,
+    450
+   ],
+   "size": [
+    470,
+    300
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 18
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 19
+    },
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 20
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "image3",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      22
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Scene 1 · negative prompt",
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImageEditPlus"
+   },
+   "widgets_values": [
+    "child, childlike, kid, little girl, teenager, chibi, baby face, oversized head, a second person, two people, twins, a duplicated face, a mirrored face, a reflection of her, a crowd, scar, scars, stitches, wound, blood, bandage, mark on the face, spot on the nose, mole, birthmark, blemish, freckles, tattoo, face paint, realistic photo, photorealistic, live action, visible pores, uncanny, creepy, horror, dead eyes, plastic toy, vinyl figure, doll, clay, low-poly, video game render, anime, 2D cartoon, cel shading, flat lighting, dull desaturated colours, hood over her head, hat, goggles, glasses, crown, pointed ears, extra fingers, text, watermark"
+   ]
+  },
+  {
+   "id": 16,
+   "type": "FluxKontextMultiReferenceLatentMethod",
+   "pos": [
+    2970,
+    80
+   ],
+   "size": [
+    340,
+    80
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      24
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Scene 1 · reference method (+)",
+   "properties": {
+    "Node name for S&R": "FluxKontextMultiReferenceLatentMethod"
+   },
+   "widgets_values": [
+    "index_timestep_zero"
+   ]
+  },
+  {
+   "id": 17,
+   "type": "FluxKontextMultiReferenceLatentMethod",
+   "pos": [
+    2970,
+    450
+   ],
+   "size": [
+    340,
+    80
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 22
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      25
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Scene 1 · reference method (-)",
+   "properties": {
+    "Node name for S&R": "FluxKontextMultiReferenceLatentMethod"
+   },
+   "widgets_values": [
+    "index_timestep_zero"
+   ]
+  },
+  {
+   "id": 18,
+   "type": "KSampler",
+   "pos": [
+    3360,
+    80
+   ],
+   "size": [
+    330,
+    290
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 23
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 24
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 25
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 26
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      27
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Scene 1 · KSampler (seed 2001)",
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    2001,
+    "fixed",
+    40,
+    3.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 19,
+   "type": "VAEDecode",
+   "pos": [
+    3730,
+    80
+   ],
+   "size": [
+    220,
+    60
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 27
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      29,
+      148
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Scene 1 · VAE decode",
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 20,
+   "type": "SaveImage",
+   "pos": [
+    4090,
+    80
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null,
+     "slot_index": 0
+    }
+   ],
+   "title": "Scene 1 · save",
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "cc4b/scene1"
+   ]
+  },
+  {
+   "id": 56,
+   "type": "CLIPLoader",
+   "pos": [
+    4660,
+    80
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      109,
+      144
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Wan text encoder (UMT5)",
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "wan",
+    "default"
+   ]
+  },
+  {
+   "id": 57,
+   "type": "VAELoader",
+   "pos": [
+    4660,
+    260
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      147,
+      158
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Wan VAE",
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "wan_2.1_vae.safetensors"
+   ]
+  },
+  {
+   "id": 58,
+   "type": "UNETLoader",
+   "pos": [
+    4660,
+    400
+   ],
+   "size": [
+    400,
+    100
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      105
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Wan 2.2 high-noise (UNET)",
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 59,
+   "type": "UNETLoader",
+   "pos": [
+    4660,
+    550
+   ],
+   "size": [
+    400,
+    100
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      106
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Wan 2.2 low-noise (UNET)",
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 60,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    4660,
+    700
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 59,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 105
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      107
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "High-noise speed LoRA (4 steps)",
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+    1.0
+   ]
+  },
+  {
+   "id": 61,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    4660,
+    870
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 60,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 106
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      108
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Low-noise speed LoRA (4 steps)",
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+    1.0
+   ]
+  },
+  {
+   "id": 62,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    4660,
+    1040
+   ],
+   "size": [
+    400,
+    80
+   ],
+   "flags": {},
+   "order": 61,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 107
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      149
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "High-noise sampling shift",
+   "properties": {
+    "Node name for S&R": "ModelSamplingSD3"
+   },
+   "widgets_values": [
+    5.0
+   ]
+  },
+  {
+   "id": 63,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    4660,
+    1170
+   ],
+   "size": [
+    400,
+    80
+   ],
+   "flags": {},
+   "order": 62,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 108
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      153
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Low-noise sampling shift",
+   "properties": {
+    "Node name for S&R": "ModelSamplingSD3"
+   },
+   "widgets_values": [
+    5.0
+   ]
+  },
+  {
+   "id": 64,
+   "type": "CLIPTextEncode",
+   "pos": [
+    5120,
+    400
+   ],
+   "size": [
+    460,
+    260
+   ],
+   "flags": {},
+   "order": 63,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 109
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      146
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Video · negative prompt",
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+   ]
+  },
+  {
+   "id": 79,
+   "type": "CLIPTextEncode",
+   "pos": [
+    5120,
+    80
+   ],
+   "size": [
+    460,
+    250
+   ],
+   "flags": {},
+   "order": 78,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 144
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      145
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Clip 3 · motion prompt",
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Camera: slow push in at eye level. Tone: she is looking out over the misty valley in three-quarter view, then turns her head smoothly toward the camera until she faces it front-on and gives a small confident smile; the turn happens once and does not repeat. Lighting: peach-gold dawn rim on her hair, soft lavender light on her face; the light does not change. Texture: mist drifting in the valley, hair swinging with the turn and settling, she is the only person in the frame, stylized 3D animated feature film motion. She is an adult woman of about twenty-six with adult facial proportions: a defined jawline and cheekbones, a slimmer oval face, eyes only slightly enlarged with warm light-brown skin, big amber eyes, thick straight dark-brown eyebrows, a small rounded nose, and glossy chestnut-brown hair in a chin-length bob with a side parting, tucked behind her left ear where a small orange feather is clipped, and she wears a deep teal wool coat with brass buttons and a chunky mustard-yellow knitted scarf below her chin; her face is clear and smooth."
+   ]
+  },
+  {
+   "id": 80,
+   "type": "WanImageToVideo",
+   "pos": [
+    5620,
+    80
+   ],
+   "size": [
+    340,
+    220
+   ],
+   "flags": {},
+   "order": 79,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 145
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 146
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 147
+    },
+    {
+     "name": "clip_vision_output",
+     "type": "CLIP_VISION_OUTPUT",
+     "link": null
+    },
+    {
+     "name": "start_image",
+     "type": "IMAGE",
+     "link": 148
+    },
+    {
+     "name": "ref_pad_image",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      150,
+      154
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      151,
+      155
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      152
+     ],
+     "slot_index": 2
+    }
+   ],
+   "title": "Clip 3 · image to video 1280x720, 81 frames",
+   "properties": {
+    "Node name for S&R": "WanImageToVideo"
+   },
+   "widgets_values": [
+    1280,
+    720,
+    81,
+    1
+   ]
+  },
+  {
+   "id": 81,
+   "type": "KSamplerAdvanced",
+   "pos": [
+    6000,
+    80
+   ],
+   "size": [
+    330,
+    330
+   ],
+   "flags": {},
+   "order": 80,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 149
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 150
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 151
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 152
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      156
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Clip 3 · high-noise sampler (seed 3003)",
+   "properties": {
+    "Node name for S&R": "KSamplerAdvanced"
+   },
+   "widgets_values": [
+    "enable",
+    3003,
+    "fixed",
+    4,
+    1.0,
+    "euler",
+    "simple",
+    0,
+    2,
+    "enable"
+   ]
+  },
+  {
+   "id": 82,
+   "type": "KSamplerAdvanced",
+   "pos": [
+    6370,
+    80
+   ],
+   "size": [
+    330,
+    330
+   ],
+   "flags": {},
+   "order": 81,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 153
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 154
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 155
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 156
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      157
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Clip 3 · low-noise sampler",
+   "properties": {
+    "Node name for S&R": "KSamplerAdvanced"
+   },
+   "widgets_values": [
+    "disable",
+    0,
+    "fixed",
+    4,
+    1.0,
+    "euler",
+    "simple",
+    2,
+    4,
+    "disable"
+   ]
+  },
+  {
+   "id": 83,
+   "type": "VAEDecode",
+   "pos": [
+    6740,
+    80
+   ],
+   "size": [
+    220,
+    60
+   ],
+   "flags": {},
+   "order": 82,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 157
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 158
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      159
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Clip 3 · VAE decode",
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 84,
+   "type": "CreateVideo",
+   "pos": [
+    6740,
+    190
+   ],
+   "size": [
+    220,
+    80
+   ],
+   "flags": {},
+   "order": 83,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 159
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      160
+     ],
+     "slot_index": 0
+    }
+   ],
+   "title": "Clip 3 · create video 16 fps",
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    16.0
+   ]
+  },
+  {
+   "id": 85,
+   "type": "SaveVideo",
+   "pos": [
+    7020,
+    80
+   ],
+   "size": [
+    360,
+    380
+   ],
+   "flags": {},
+   "order": 84,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 160
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null,
+     "slot_index": 0
+    }
+   ],
+   "title": "Clip 3 · save video",
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "cc4b/clip3",
+    "auto",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 86,
+   "type": "LoadImage",
+   "pos": [
+    1480,
+    80
+   ],
+   "size": [
+    440,
+    520
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      161
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "title": "Her reference (RunningHub run 1, seed 1001)",
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "ep13_reference_seed1001.png",
+    "image"
+   ]
+  }
+ ],
+ "links": [
+  [
+   12,
+   9,
+   0,
+   10,
+   0,
+   "MODEL"
+  ],
+  [
+   13,
+   10,
+   0,
+   11,
+   0,
+   "MODEL"
+  ],
+  [
+   15,
+   1,
+   0,
+   14,
+   0,
+   "CLIP"
+  ],
+  [
+   16,
+   2,
+   0,
+   14,
+   1,
+   "VAE"
+  ],
+  [
+   17,
+   12,
+   0,
+   14,
+   2,
+   "IMAGE"
+  ],
+  [
+   18,
+   1,
+   0,
+   15,
+   0,
+   "CLIP"
+  ],
+  [
+   19,
+   2,
+   0,
+   15,
+   1,
+   "VAE"
+  ],
+  [
+   20,
+   12,
+   0,
+   15,
+   2,
+   "IMAGE"
+  ],
+  [
+   21,
+   14,
+   0,
+   16,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   22,
+   15,
+   0,
+   17,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   23,
+   11,
+   0,
+   18,
+   0,
+   "MODEL"
+  ],
+  [
+   24,
+   16,
+   0,
+   18,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   25,
+   17,
+   0,
+   18,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   26,
+   13,
+   0,
+   18,
+   3,
+   "LATENT"
+  ],
+  [
+   27,
+   18,
+   0,
+   19,
+   0,
+   "LATENT"
+  ],
+  [
+   28,
+   2,
+   0,
+   19,
+   1,
+   "VAE"
+  ],
+  [
+   29,
+   19,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   105,
+   58,
+   0,
+   60,
+   0,
+   "MODEL"
+  ],
+  [
+   106,
+   59,
+   0,
+   61,
+   0,
+   "MODEL"
+  ],
+  [
+   107,
+   60,
+   0,
+   62,
+   0,
+   "MODEL"
+  ],
+  [
+   108,
+   61,
+   0,
+   63,
+   0,
+   "MODEL"
+  ],
+  [
+   109,
+   56,
+   0,
+   64,
+   0,
+   "CLIP"
+  ],
+  [
+   144,
+   56,
+   0,
+   79,
+   0,
+   "CLIP"
+  ],
+  [
+   145,
+   79,
+   0,
+   80,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   146,
+   64,
+   0,
+   80,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   147,
+   57,
+   0,
+   80,
+   2,
+   "VAE"
+  ],
+  [
+   148,
+   19,
+   0,
+   80,
+   4,
+   "IMAGE"
+  ],
+  [
+   149,
+   62,
+   0,
+   81,
+   0,
+   "MODEL"
+  ],
+  [
+   150,
+   80,
+   0,
+   81,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   151,
+   80,
+   1,
+   81,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   152,
+   80,
+   2,
+   81,
+   3,
+   "LATENT"
+  ],
+  [
+   153,
+   63,
+   0,
+   82,
+   0,
+   "MODEL"
+  ],
+  [
+   154,
+   80,
+   0,
+   82,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   155,
+   80,
+   1,
+   82,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   156,
+   81,
+   0,
+   82,
+   3,
+   "LATENT"
+  ],
+  [
+   157,
+   82,
+   0,
+   83,
+   0,
+   "LATENT"
+  ],
+  [
+   158,
+   57,
+   0,
+   83,
+   1,
+   "VAE"
+  ],
+  [
+   159,
+   83,
+   0,
+   84,
+   0,
+   "IMAGE"
+  ],
+  [
+   160,
+   84,
+   0,
+   85,
+   0,
+   "VIDEO"
+  ],
+  [
+   161,
+   86,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "title": "Load · her reference",
+   "bounding": [
+    1440,
+    10,
+    520,
+    630
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "Step 2 · Scene 1 (mountain path)",
+   "bounding": [
+    1960,
+    10,
+    2500,
+    780
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "Step 3 · Clip 3 (head turn)",
+   "bounding": [
+    4620,
+    10,
+    2800,
+    1280
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.2,
+   "offset": [
+    200,
+    300
+   ]
+  },
+  "frontendVersion": "1.55.18"
+ },
+ "version": 0.4
+}
