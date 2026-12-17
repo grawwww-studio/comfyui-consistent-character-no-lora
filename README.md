@@ -2,7 +2,7 @@
 
 One ComfyUI workflow, open models and no LoRA training: one reference picture of a made-up character, six new scenes and three video clips,
 each checked against the reference by a face rule written before the first run.
-Brand: Grawwww. Video: VIDEO_URL_SLOT
+Brand: Grawwww. Video: https://youtu.be/sAA-vPLvIQU
 
 The video was sponsored by RunningHub, which also provided the credits used. The workflow runs there and, with the same seeds, on one RTX 4090.
 Everything here is AI-generated: the character, "Ilka", is made up for this test and resembles no real person. No real face or photo is in any file.
